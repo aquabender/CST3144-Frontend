@@ -29,6 +29,17 @@
                     </button>
                 </article>
             </div>
+
+            <form class="checkout" v-on:submit.prevent>
+                <h2>Checkout</h2>
+                <label for="customerName">Name</label>
+                <input id="customerName" type="text" v-model="customerName" autocomplete="name" required>
+
+                <label for="phone">Phone number</label>
+                <input id="phone" type="tel" v-model="phone" inputmode="numeric" autocomplete="tel" required>
+
+                <button type="submit" disabled>Checkout</button>
+            </form>
         </section>
 
         <section v-else>

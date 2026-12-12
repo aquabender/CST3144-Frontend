@@ -5,6 +5,8 @@
             sortOrder: "ascending",
             showCart: false,
             cart: [],
+            customerName: "",
+            phone: "",
             lessons: [
                 { id: 1, subject: "Maths", location: "Hendon", price: 20, spaces: 5, icon: "fa-calculator" },
                 { id: 2, subject: "English", location: "Barnet", price: 18, spaces: 5, icon: "fa-book" },

@@ -77,3 +77,26 @@ button:disabled {
     color: #505971;
     cursor: not-allowed;
 }
+
+.checkout {
+    display: grid;
+    gap: 10px;
+    max-width: 420px;
+    margin-top: 24px;
+    padding: 20px;
+    background: white;
+    border: 1px solid #dce2f2;
+    border-radius: 14px;
+}
+
+.checkout h2 {
+    margin: 0;
+}
+
+.checkout input {
+    min-width: 0;
+    padding: 10px;
+    font: inherit;
+    border: 1px solid #939bbb;
+    border-radius: 8px;
+}
