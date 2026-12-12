@@ -42,6 +42,12 @@
         }
     },
     computed: {
+        isNameValid() {
+            return /^\p{L}+$/u.test(this.customerName);
+        },
+        isPhoneValid() {
+            return /^[0-9]+$/.test(this.phone);
+        },
         sortedLessons() {
             const field = this.sortBy;
             const lessons = this.lessons.slice();

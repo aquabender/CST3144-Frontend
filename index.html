@@ -32,13 +32,13 @@
 
             <form class="checkout" v-on:submit.prevent>
                 <h2>Checkout</h2>
-                <label for="customerName">Name</label>
+                <label for="customerName">Name (letters only)</label>
                 <input id="customerName" type="text" v-model="customerName" autocomplete="name" required>
 
-                <label for="phone">Phone number</label>
+                <label for="phone">Phone number (digits only)</label>
                 <input id="phone" type="tel" v-model="phone" inputmode="numeric" autocomplete="tel" required>
 
-                <button type="submit" disabled>Checkout</button>
+                <button type="submit" v-bind:disabled="!isNameValid || !isPhoneValid">Checkout</button>
             </form>
         </section>
 
