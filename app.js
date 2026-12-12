@@ -23,6 +23,15 @@
         toggleCart() {
             this.showCart = !this.showCart;
         },
+        removeFromCart(index) {
+            const lesson = this.cart[index];
+            this.cart.splice(index, 1);
+            lesson.spaces++;
+
+            if (this.cart.length === 0) {
+                this.showCart = false;
+            }
+        },
         addToCart(lesson) {
             if (lesson.spaces > 0) {
                 this.cart.push(lesson);

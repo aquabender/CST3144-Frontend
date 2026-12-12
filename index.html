@@ -24,6 +24,9 @@
                     <h3>{{ lesson.subject }}</h3>
                     <p>Location: {{ lesson.location }}</p>
                     <p>Price: &pound;{{ lesson.price }}</p>
+                    <button type="button" v-on:click="removeFromCart(index)">
+                        Remove from Cart
+                    </button>
                 </article>
             </div>
         </section>
