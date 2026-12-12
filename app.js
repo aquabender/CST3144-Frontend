@@ -1,6 +1,7 @@
 ﻿const app = Vue.createApp({
     data() {
         return {
+            searchQuery: "",
             sortBy: "subject",
             sortOrder: "ascending",
             showCart: false,
@@ -63,7 +64,13 @@
         },
         sortedLessons() {
             const field = this.sortBy;
-            const lessons = this.lessons.slice();
+            const query = this.searchQuery.trim().toLowerCase();
+            const lessons = this.lessons.filter(lesson => {
+                return lesson.subject.toLowerCase().includes(query) ||
+                    lesson.location.toLowerCase().includes(query) ||
+                    String(lesson.price).includes(query) ||
+                    String(lesson.spaces).includes(query);
+            });
 
             lessons.sort((a, b) => {
                 if (field === "subject" || field === "location") {

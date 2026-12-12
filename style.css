@@ -93,6 +93,14 @@ button:disabled {
     margin: 0;
 }
 
+#search {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 8px 0 20px;
+}
+
+#search,
 .checkout input {
     min-width: 0;
     padding: 10px;

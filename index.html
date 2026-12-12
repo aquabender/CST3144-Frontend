@@ -48,6 +48,10 @@
 
         <section v-else>
             <h2>Available lessons</h2>
+            <label for="search">Search lessons</label>
+            <input id="search" type="search" v-model="searchQuery"
+                   placeholder="Subject, location, price or spaces">
+
             <label for="sortBy">Sort by</label>
             <select id="sortBy" v-model="sortBy">
                 <option value="subject">Subject</option>
@@ -61,6 +65,7 @@
                 <option value="descending">Descending</option>
             </select>
 
+            <p v-if="sortedLessons.length === 0" role="status">No lessons match your search.</p>
             <div class="lessons">
                 <article v-for="lesson in sortedLessons" v-bind:key="lesson.id">
                     <i class="fa-solid" v-bind:class="lesson.icon" aria-hidden="true"></i>
