@@ -16,6 +16,10 @@
             </button>
         </header>
 
+        <p v-if="orderConfirmed" role="status">
+            Demo order submitted. Your booking has not been saved to a server.
+        </p>
+
         <section v-if="showCart">
             <h2>Shopping cart</h2>
             <div class="lessons">
@@ -30,7 +34,7 @@
                 </article>
             </div>
 
-            <form class="checkout" v-on:submit.prevent>
+            <form class="checkout" v-on:submit.prevent="checkout">
                 <h2>Checkout</h2>
                 <label for="customerName">Name (letters only)</label>
                 <input id="customerName" type="text" v-model="customerName" autocomplete="name" required>

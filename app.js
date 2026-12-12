@@ -4,6 +4,7 @@
             sortBy: "subject",
             sortOrder: "ascending",
             showCart: false,
+            orderConfirmed: false,
             cart: [],
             customerName: "",
             phone: "",
@@ -22,6 +23,17 @@
         };
     },
     methods: {
+        checkout() {
+            if (this.cart.length === 0 || !this.isNameValid || !this.isPhoneValid) {
+                return;
+            }
+
+            this.orderConfirmed = true;
+            this.cart = [];
+            this.customerName = "";
+            this.phone = "";
+            this.showCart = false;
+        },
         toggleCart() {
             this.showCart = !this.showCart;
         },
@@ -36,6 +48,7 @@
         },
         addToCart(lesson) {
             if (lesson.spaces > 0) {
+                this.orderConfirmed = false;
                 this.cart.push(lesson);
                 lesson.spaces--;
             }
