@@ -3,6 +3,7 @@
         return {
             sortBy: "subject",
             sortOrder: "ascending",
+            showCart: false,
             cart: [],
             lessons: [
                 { id: 1, subject: "Maths", location: "Hendon", price: 20, spaces: 5, icon: "fa-calculator" },
@@ -19,6 +20,9 @@
         };
     },
     methods: {
+        toggleCart() {
+            this.showCart = !this.showCart;
+        },
         addToCart(lesson) {
             if (lesson.spaces > 0) {
                 this.cart.push(lesson);

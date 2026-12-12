@@ -46,10 +46,20 @@ article strong {
     color: #096753;
 }
 
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
 article button {
     width: 100%;
     margin-top: 16px;
-    padding: 10px;
+}
+
+button {
+    padding: 10px 16px;
     border: none;
     border-radius: 8px;
     font: inherit;
@@ -58,11 +68,11 @@ article button {
     cursor: pointer;
 }
 
-article button:hover:enabled {
+button:hover:enabled {
     background: #3c3295;
 }
 
-article button:disabled {
+button:disabled {
     background: #e3e6ef;
     color: #505971;
     cursor: not-allowed;
