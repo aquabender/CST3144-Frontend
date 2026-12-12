@@ -11,8 +11,16 @@
     <main id="app">
         <h1>After School Club</h1>
         <h2>Available lessons</h2>
+        <label for="sortBy">Sort by</label>
+        <select id="sortBy" v-model="sortBy">
+            <option value="subject">Subject</option>
+            <option value="location">Location</option>
+            <option value="price">Price</option>
+            <option value="spaces">Available spaces</option>
+        </select>
+
         <div class="lessons">
-            <article v-for="lesson in lessons" v-bind:key="lesson.id">
+            <article v-for="lesson in sortedLessons" v-bind:key="lesson.id">
                 <i class="fa-solid" v-bind:class="lesson.icon" aria-hidden="true"></i>
                 <h3>{{ lesson.subject }}</h3>
                 <p>Location: {{ lesson.location }}</p>

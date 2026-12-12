@@ -1,6 +1,7 @@
 ﻿const app = Vue.createApp({
     data() {
         return {
+            sortBy: "subject",
             lessons: [
                 { id: 1, subject: "Maths", location: "Hendon", price: 20, spaces: 5, icon: "fa-calculator" },
                 { id: 2, subject: "English", location: "Barnet", price: 18, spaces: 5, icon: "fa-book" },
@@ -14,6 +15,19 @@
                 { id: 10, subject: "Swimming", location: "Finchley", price: 19, spaces: 5, icon: "fa-person-swimming" }
             ]
         };
+    },
+    computed: {
+        sortedLessons() {
+            const field = this.sortBy;
+            const lessons = this.lessons.slice();
+
+            return lessons.sort((a, b) => {
+                if (field === "subject" || field === "location") {
+                    return a[field].localeCompare(b[field]);
+                }
+                return a[field] - b[field];
+            });
+        }
     }
 });
 
