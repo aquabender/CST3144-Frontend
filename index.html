@@ -30,7 +30,10 @@
                 <h3>{{ lesson.subject }}</h3>
                 <p>Location: {{ lesson.location }}</p>
                 <p>Price: &pound;{{ lesson.price }}</p>
-                <strong>{{ lesson.spaces }} spaces left</strong>
+                <strong>{{ lesson.spaces }} {{ lesson.spaces === 1 ? 'space' : 'spaces' }} left</strong>
+                <button type="button" v-on:click="addToCart(lesson)" v-bind:disabled="lesson.spaces <= 0">
+                    Add to Cart
+                </button>
             </article>
         </div>
     </main>

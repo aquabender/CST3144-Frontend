@@ -3,6 +3,7 @@
         return {
             sortBy: "subject",
             sortOrder: "ascending",
+            cart: [],
             lessons: [
                 { id: 1, subject: "Maths", location: "Hendon", price: 20, spaces: 5, icon: "fa-calculator" },
                 { id: 2, subject: "English", location: "Barnet", price: 18, spaces: 5, icon: "fa-book" },
@@ -16,6 +17,14 @@
                 { id: 10, subject: "Swimming", location: "Finchley", price: 19, spaces: 5, icon: "fa-person-swimming" }
             ]
         };
+    },
+    methods: {
+        addToCart(lesson) {
+            if (lesson.spaces > 0) {
+                this.cart.push(lesson);
+                lesson.spaces--;
+            }
+        }
     },
     computed: {
         sortedLessons() {

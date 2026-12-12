@@ -45,3 +45,25 @@ article i {
 article strong {
     color: #096753;
 }
+
+article button {
+    width: 100%;
+    margin-top: 16px;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font: inherit;
+    background: #5145bc;
+    color: white;
+    cursor: pointer;
+}
+
+article button:hover:enabled {
+    background: #3c3295;
+}
+
+article button:disabled {
+    background: #e3e6ef;
+    color: #505971;
+    cursor: not-allowed;
+}
