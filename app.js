@@ -1,0 +1,20 @@
+﻿const app = Vue.createApp({
+    data() {
+        return {
+            lessons: [
+                { id: 1, subject: "Maths", location: "Hendon", price: 20, spaces: 5, icon: "fa-calculator" },
+                { id: 2, subject: "English", location: "Barnet", price: 18, spaces: 5, icon: "fa-book" },
+                { id: 3, subject: "Science", location: "Finchley", price: 25, spaces: 5, icon: "fa-flask" },
+                { id: 4, subject: "Art", location: "Edgware", price: 15, spaces: 5, icon: "fa-palette" },
+                { id: 5, subject: "Music", location: "Harrow", price: 22, spaces: 5, icon: "fa-music" },
+                { id: 6, subject: "Football", location: "Wembley", price: 12, spaces: 5, icon: "fa-futbol" },
+                { id: 7, subject: "Coding", location: "Hendon", price: 24, spaces: 5, icon: "fa-code" },
+                { id: 8, subject: "Drama", location: "Barnet", price: 16, spaces: 5, icon: "fa-masks-theater" },
+                { id: 9, subject: "Chess", location: "Harrow", price: 10, spaces: 5, icon: "fa-chess" },
+                { id: 10, subject: "Swimming", location: "Finchley", price: 19, spaces: 5, icon: "fa-person-swimming" }
+            ]
+        };
+    }
+});
+
+app.mount("#app");

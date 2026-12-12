@@ -1,0 +1,37 @@
+﻿body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fc;
+    color: #192343;
+    margin: 0;
+}
+
+main {
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.lessons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+article {
+    background: white;
+    padding: 20px;
+    border: 1px solid #dce2f2;
+    border-radius: 14px;
+}
+
+article i {
+    color: #5145bc;
+    background: #efedff;
+    font-size: 24px;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+article strong {
+    color: #096753;
+}

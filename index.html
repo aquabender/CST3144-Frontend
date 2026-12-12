@@ -1,0 +1,28 @@
+﻿<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>After School Club</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main id="app">
+        <h1>After School Club</h1>
+        <h2>Available lessons</h2>
+        <div class="lessons">
+            <article v-for="lesson in lessons" v-bind:key="lesson.id">
+                <i class="fa-solid" v-bind:class="lesson.icon" aria-hidden="true"></i>
+                <h3>{{ lesson.subject }}</h3>
+                <p>Location: {{ lesson.location }}</p>
+                <p>Price: &pound;{{ lesson.price }}</p>
+                <strong>{{ lesson.spaces }} spaces left</strong>
+            </article>
+        </div>
+    </main>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
