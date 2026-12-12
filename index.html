@@ -18,6 +18,11 @@
             <option value="price">Price</option>
             <option value="spaces">Available spaces</option>
         </select>
+        <label for="sortOrder">Order</label>
+        <select id="sortOrder" v-model="sortOrder">
+            <option value="ascending">Ascending</option>
+            <option value="descending">Descending</option>
+        </select>
 
         <div class="lessons">
             <article v-for="lesson in sortedLessons" v-bind:key="lesson.id">

@@ -2,6 +2,7 @@
     data() {
         return {
             sortBy: "subject",
+            sortOrder: "ascending",
             lessons: [
                 { id: 1, subject: "Maths", location: "Hendon", price: 20, spaces: 5, icon: "fa-calculator" },
                 { id: 2, subject: "English", location: "Barnet", price: 18, spaces: 5, icon: "fa-book" },
@@ -21,12 +22,17 @@
             const field = this.sortBy;
             const lessons = this.lessons.slice();
 
-            return lessons.sort((a, b) => {
+            lessons.sort((a, b) => {
                 if (field === "subject" || field === "location") {
                     return a[field].localeCompare(b[field]);
                 }
                 return a[field] - b[field];
             });
+
+            if (this.sortOrder === "descending") {
+                lessons.reverse();
+            }
+            return lessons;
         }
     }
 });
