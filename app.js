@@ -16,7 +16,7 @@
             cart: [],
             customerName: "",
             phone: "",
-            apiUrl: "http://localhost:3000",
+            apiUrl: "https://m01005309-backend.onrender.com",
             lessons: [],
             loading: true,
             loadError: false
