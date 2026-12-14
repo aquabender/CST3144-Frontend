@@ -10,13 +10,13 @@
     <main id="app">
         <header>
             <h1>After School Club</h1>
-            <button type="button" v-on:click="toggleCart" v-bind:disabled="!showCart && cart.length === 0">
+            <button type="button" v-on:click="toggleCart" v-bind:disabled="submitting || (!showCart && cart.length === 0)">
                 {{ showCart ? 'Back to lessons' : 'Shopping cart (' + cart.length + ')' }}
             </button>
         </header>
 
         <p v-if="orderConfirmed" role="status">
-            Demo order submitted. Your booking has not been saved to a server.
+            Your order has been submitted successfully.
         </p>
 
         <section v-if="showCart">
@@ -27,7 +27,7 @@
                     <h3>{{ lesson.topic }}</h3>
                     <p>Location: {{ lesson.location }}</p>
                     <p>Price: &pound;{{ lesson.price }}</p>
-                    <button type="button" v-on:click="removeFromCart(index)">
+                    <button type="button" v-on:click="removeFromCart(index)" v-bind:disabled="submitting">
                         Remove from Cart
                     </button>
                 </article>
@@ -36,12 +36,15 @@
             <form class="checkout" v-on:submit.prevent="checkout">
                 <h2>Checkout</h2>
                 <label for="customerName">Name (letters only)</label>
-                <input id="customerName" type="text" v-model="customerName" autocomplete="name" required>
+                <input id="customerName" type="text" v-model="customerName" autocomplete="name" required v-bind:disabled="submitting">
 
                 <label for="phone">Phone number (digits only)</label>
-                <input id="phone" type="tel" v-model="phone" inputmode="numeric" autocomplete="tel" required>
+                <input id="phone" type="tel" v-model="phone" inputmode="numeric" autocomplete="tel" required v-bind:disabled="submitting">
 
-                <button type="submit" v-bind:disabled="!isNameValid || !isPhoneValid">Checkout</button>
+                <p v-if="checkoutError" role="alert">{{ checkoutError }}</p>
+                <button type="submit" v-bind:disabled="submitting || !isNameValid || !isPhoneValid">
+                    {{ submitting ? 'Submitting...' : 'Checkout' }}
+                </button>
             </form>
         </section>
 

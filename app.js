@@ -6,6 +6,8 @@
             sortOrder: "ascending",
             showCart: false,
             orderConfirmed: false,
+            submitting: false,
+            checkoutError: "",
             cart: [],
             customerName: "",
             phone: "",
@@ -34,21 +36,59 @@
                 this.loading = false;
             }
         },
-        checkout() {
-            if (this.cart.length === 0 || !this.isNameValid || !this.isPhoneValid) {
+        async checkout() {
+            if (this.submitting || !this.cart.length || !this.isNameValid || !this.isPhoneValid) {
                 return;
             }
 
-            this.orderConfirmed = true;
-            this.cart = [];
-            this.customerName = "";
-            this.phone = "";
-            this.showCart = false;
+            const order = {
+                name: this.customerName,
+                phone: this.phone,
+                lessonIDs: [],
+                spaces: []
+            };
+
+            // Each lesson ID has a matching quantity at the same array index.
+            for (const lesson of this.cart) {
+                const index = order.lessonIDs.indexOf(lesson.id);
+                if (index === -1) {
+                    order.lessonIDs.push(lesson.id);
+                    order.spaces.push(1);
+                } else {
+                    order.spaces[index]++;
+                }
+            }
+
+            this.submitting = true;
+            this.checkoutError = "";
+            try {
+                const response = await fetch(this.apiUrl + "/orders", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(order)
+                });
+                const result = await response.json();
+                if (!response.ok || !result.acknowledged || !result.insertedId) {
+                    this.checkoutError = result.error || "Could not confirm your order.";
+                    return;
+                }
+
+                this.orderConfirmed = true;
+                this.cart = [];
+                this.customerName = "";
+                this.phone = "";
+                this.showCart = false;
+            } catch (error) {
+                this.checkoutError = "Could not confirm your order. Check whether it was saved before trying again.";
+            } finally {
+                this.submitting = false;
+            }
         },
         toggleCart() {
             this.showCart = !this.showCart;
         },
         removeFromCart(index) {
+            this.checkoutError = "";
             const lesson = this.cart[index];
             this.cart.splice(index, 1);
             lesson.space++;
