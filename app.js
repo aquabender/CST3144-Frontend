@@ -2,6 +2,7 @@
     data() {
         return {
             searchQuery: "",
+            requestId: 0,
             sortBy: "topic",
             sortOrder: "ascending",
             showCart: false,
@@ -23,22 +24,37 @@
     },
     methods: {
         async fetchLessons() {
+            const query = this.searchQuery.trim();
+            const path = query ? "/search?q=" + encodeURIComponent(query) : "/lessons";
+            const requestId = ++this.requestId;
             this.loading = true;
             this.loadError = false;
             try {
-                const response = await fetch(this.apiUrl + "/lessons");
+                const response = await fetch(this.apiUrl + path);
                 if (!response.ok) {
                     throw new Error("Could not load lessons");
                 }
-                this.lessons = await response.json();
+                const lessons = await response.json();
+                // Ignore older responses if the user has typed another search.
+                if (requestId === this.requestId) {
+                    this.lessons = lessons;
+                }
             } catch (error) {
-                this.loadError = true;
+                if (requestId === this.requestId) {
+                    this.loadError = true;
+                }
             } finally {
-                this.loading = false;
+                if (requestId === this.requestId) {
+                    this.loading = false;
+                }
             }
         },
+        availableSpaces(lesson) {
+            const reserved = this.cart.filter(item => item.id === lesson.id).length;
+            return Math.max(0, lesson.space - reserved);
+        },
         async updateAvailability(order) {
-            // Read saved counts because the cart already reduced the displayed counts.
+            // Read current counts for all lessons, including those outside the search results.
             const response = await fetch(this.apiUrl + "/lessons");
             if (!response.ok) {
                 throw new Error("Could not load current availability");
@@ -61,7 +77,6 @@
                     throw new Error("Could not update availability");
                 }
             }
-            this.lessons = lessons;
         },
         async checkout() {
             if (this.submitting || !this.cart.length || !this.isNameValid || !this.isPhoneValid) {
@@ -105,12 +120,12 @@
                     this.orderConfirmed = true;
                 } catch (error) {
                     this.availabilityError = true;
-                    await this.fetchLessons();
                 }
                 this.cart = [];
                 this.customerName = "";
                 this.phone = "";
                 this.showCart = false;
+                await this.fetchLessons();
             } catch (error) {
                 this.checkoutError = "Could not confirm your order. Check whether it was saved before trying again.";
             } finally {
@@ -122,20 +137,17 @@
         },
         removeFromCart(index) {
             this.checkoutError = "";
-            const lesson = this.cart[index];
             this.cart.splice(index, 1);
-            lesson.space++;
 
             if (this.cart.length === 0) {
                 this.showCart = false;
             }
         },
         addToCart(lesson) {
-            if (lesson.space > 0) {
+            if (this.availableSpaces(lesson) > 0) {
                 this.orderConfirmed = false;
                 this.availabilityError = false;
                 this.cart.push(lesson);
-                lesson.space--;
             }
         }
     },
@@ -148,15 +160,12 @@
         },
         sortedLessons() {
             const field = this.sortBy;
-            const query = this.searchQuery.trim().toLowerCase();
-            const lessons = this.lessons.filter(lesson => {
-                return lesson.topic.toLowerCase().includes(query) ||
-                    lesson.location.toLowerCase().includes(query) ||
-                    String(lesson.price).includes(query) ||
-                    String(lesson.space).includes(query);
-            });
+            const lessons = this.lessons.slice();
 
             lessons.sort((a, b) => {
+                if (field === "space") {
+                    return this.availableSpaces(a) - this.availableSpaces(b);
+                }
                 if (field === "topic" || field === "location") {
                     return a[field].localeCompare(b[field]);
                 }

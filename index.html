@@ -55,7 +55,7 @@
         <section v-else>
             <h2>Available lessons</h2>
             <label for="search">Search lessons</label>
-            <input id="search" type="search" v-model="searchQuery"
+            <input id="search" type="search" v-model="searchQuery" v-on:input="fetchLessons"
                    placeholder="Subject, location, price or spaces">
 
             <label for="sortBy">Sort by</label>
@@ -77,14 +77,14 @@
                 <button type="button" v-on:click="fetchLessons">Try again</button>
             </div>
             <p v-else-if="sortedLessons.length === 0" role="status">No lessons match your search.</p>
-            <div class="lessons">
+            <div v-else class="lessons">
                 <article v-for="lesson in sortedLessons" v-bind:key="lesson.id">
                     <img v-bind:src="apiUrl + '/' + lesson.image" alt="" width="48" height="48">
                     <h3>{{ lesson.topic }}</h3>
                     <p>Location: {{ lesson.location }}</p>
                     <p>Price: &pound;{{ lesson.price }}</p>
-                    <strong>{{ lesson.space }} {{ lesson.space === 1 ? 'space' : 'spaces' }} left</strong>
-                    <button type="button" v-on:click="addToCart(lesson)" v-bind:disabled="lesson.space <= 0">
+                    <strong>{{ availableSpaces(lesson) }} {{ availableSpaces(lesson) === 1 ? 'space' : 'spaces' }} left</strong>
+                    <button type="button" v-on:click="addToCart(lesson)" v-bind:disabled="availableSpaces(lesson) <= 0">
                         Add to Cart
                     </button>
                 </article>
