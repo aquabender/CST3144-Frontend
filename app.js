@@ -6,6 +6,7 @@
             sortOrder: "ascending",
             showCart: false,
             orderConfirmed: false,
+            availabilityError: false,
             submitting: false,
             checkoutError: "",
             cart: [],
@@ -35,6 +36,32 @@
             } finally {
                 this.loading = false;
             }
+        },
+        async updateAvailability(order) {
+            // Read saved counts because the cart already reduced the displayed counts.
+            const response = await fetch(this.apiUrl + "/lessons");
+            if (!response.ok) {
+                throw new Error("Could not load current availability");
+            }
+            const lessons = await response.json();
+            for (let i = 0; i < order.lessonIDs.length; i++) {
+                const lesson = lessons.find(item => item.id === order.lessonIDs[i]);
+                if (!lesson || lesson.space < order.spaces[i]) {
+                    throw new Error("Lesson unavailable");
+                }
+
+                lesson.space -= order.spaces[i];
+                const update = await fetch(this.apiUrl + "/lessons/" + lesson._id, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ space: lesson.space })
+                });
+                const result = await update.json();
+                if (!update.ok || !result.acknowledged || result.matchedCount !== 1) {
+                    throw new Error("Could not update availability");
+                }
+            }
+            this.lessons = lessons;
         },
         async checkout() {
             if (this.submitting || !this.cart.length || !this.isNameValid || !this.isPhoneValid) {
@@ -73,7 +100,13 @@
                     return;
                 }
 
-                this.orderConfirmed = true;
+                try {
+                    await this.updateAvailability(order);
+                    this.orderConfirmed = true;
+                } catch (error) {
+                    this.availabilityError = true;
+                    await this.fetchLessons();
+                }
                 this.cart = [];
                 this.customerName = "";
                 this.phone = "";
@@ -100,6 +133,7 @@
         addToCart(lesson) {
             if (lesson.space > 0) {
                 this.orderConfirmed = false;
+                this.availabilityError = false;
                 this.cart.push(lesson);
                 lesson.space--;
             }

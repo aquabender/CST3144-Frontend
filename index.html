@@ -19,6 +19,10 @@
             Your order has been submitted successfully.
         </p>
 
+        <p v-if="availabilityError" role="alert">
+            Your order was saved, but availability could not be confirmed. Please contact the club before booking again.
+        </p>
+
         <section v-if="showCart">
             <h2>Shopping cart</h2>
             <div class="lessons">
