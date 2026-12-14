@@ -58,6 +58,19 @@
             <input id="search" type="search" v-model="searchQuery" v-on:input="fetchLessons"
                    placeholder="Subject, location, price or spaces">
 
+            <div v-if="teacherError" role="alert">
+                Could not load teachers.
+                <button type="button" v-on:click="fetchTeachers">Try again</button>
+            </div>
+            <label v-else>
+                Teacher
+                <select id="teacher" v-model="selectedTeacher" v-on:change="fetchLessons">
+                    <option v-bind:value="null">All teachers</option>
+                    <option v-for="teacher in teachers" v-bind:key="teacher._id" v-bind:value="teacher">
+                        {{ teacher.firstName }} {{ teacher.lastName }}
+                    </option>
+                </select>
+            </label>
             <label for="sortBy">Sort by</label>
             <select id="sortBy" v-model="sortBy">
                 <option value="topic">Subject</option>
@@ -76,7 +89,7 @@
                 <p>Could not load lessons. Check your connection and try again.</p>
                 <button type="button" v-on:click="fetchLessons">Try again</button>
             </div>
-            <p v-else-if="sortedLessons.length === 0" role="status">No lessons match your search.</p>
+            <p v-else-if="sortedLessons.length === 0" role="status">No lessons match your filters.</p>
             <div v-else class="lessons">
                 <article v-for="lesson in sortedLessons" v-bind:key="lesson.id">
                     <img v-bind:src="apiUrl + '/' + lesson.image" alt="" width="48" height="48">

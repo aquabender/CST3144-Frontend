@@ -1,6 +1,9 @@
 ﻿const app = Vue.createApp({
     data() {
         return {
+            teachers: [],
+            selectedTeacher: null,
+            teacherError: false,
             searchQuery: "",
             requestId: 0,
             sortBy: "topic",
@@ -20,12 +23,31 @@
         };
     },
     created() {
+        this.fetchTeachers();
         this.fetchLessons();
     },
     methods: {
+        async fetchTeachers() {
+            this.teacherError = false;
+            try {
+                const response = await fetch(this.apiUrl + "/teachers");
+                if (!response.ok) {
+                    throw new Error("Could not load teachers");
+                }
+                this.teachers = await response.json();
+            } catch (error) {
+                this.teacherError = true;
+            }
+        },
         async fetchLessons() {
             const query = this.searchQuery.trim();
-            const path = query ? "/search?q=" + encodeURIComponent(query) : "/lessons";
+            const teacher = this.selectedTeacher;
+            let path = "/lessons";
+            if (query) {
+                path = "/search?q=" + encodeURIComponent(query);
+            } else if (teacher) {
+                path = "/teachers/" + teacher._id + "/lessons";
+            }
             const requestId = ++this.requestId;
             this.loading = true;
             this.loadError = false;
@@ -37,7 +59,12 @@
                 const lessons = await response.json();
                 // Ignore older responses if the user has typed another search.
                 if (requestId === this.requestId) {
-                    this.lessons = lessons;
+                    // Keep only the selected teacher's lessons in the server search results.
+                    if (query && teacher) {
+                        this.lessons = lessons.filter(lesson => teacher.lessonIDs.includes(lesson.id));
+                    } else {
+                        this.lessons = lessons;
+                    }
                 }
             } catch (error) {
                 if (requestId === this.requestId) {

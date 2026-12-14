@@ -12,6 +12,7 @@ main {
 }
 
 select {
+    field-sizing: content;
     margin: 0 0 20px 8px;
     padding: 8px;
     font: inherit;
@@ -19,6 +20,15 @@ select {
     background: white;
     border: 1px solid #939bbb;
     border-radius: 8px;
+}
+
+#teacher,
+#sortBy {
+    margin-right: 8px;
+}
+
+#teacher {
+    margin-left: 6px;
 }
 
 .lessons {
