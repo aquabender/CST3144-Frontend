@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>After School Club</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,8 +23,8 @@
             <h2>Shopping cart</h2>
             <div class="lessons">
                 <article v-for="(lesson, index) in cart" v-bind:key="index">
-                    <i class="fa-solid" v-bind:class="lesson.icon" aria-hidden="true"></i>
-                    <h3>{{ lesson.subject }}</h3>
+                    <img v-bind:src="apiUrl + '/' + lesson.image" alt="" width="48" height="48">
+                    <h3>{{ lesson.topic }}</h3>
                     <p>Location: {{ lesson.location }}</p>
                     <p>Price: &pound;{{ lesson.price }}</p>
                     <button type="button" v-on:click="removeFromCart(index)">
@@ -54,10 +53,10 @@
 
             <label for="sortBy">Sort by</label>
             <select id="sortBy" v-model="sortBy">
-                <option value="subject">Subject</option>
+                <option value="topic">Subject</option>
                 <option value="location">Location</option>
                 <option value="price">Price</option>
-                <option value="spaces">Available spaces</option>
+                <option value="space">Available spaces</option>
             </select>
             <label for="sortOrder">Order</label>
             <select id="sortOrder" v-model="sortOrder">
@@ -65,15 +64,20 @@
                 <option value="descending">Descending</option>
             </select>
 
-            <p v-if="sortedLessons.length === 0" role="status">No lessons match your search.</p>
+            <p v-if="loading" role="status">Loading lessons...</p>
+            <div v-else-if="loadError" role="alert">
+                <p>Could not load lessons. Check your connection and try again.</p>
+                <button type="button" v-on:click="fetchLessons">Try again</button>
+            </div>
+            <p v-else-if="sortedLessons.length === 0" role="status">No lessons match your search.</p>
             <div class="lessons">
                 <article v-for="lesson in sortedLessons" v-bind:key="lesson.id">
-                    <i class="fa-solid" v-bind:class="lesson.icon" aria-hidden="true"></i>
-                    <h3>{{ lesson.subject }}</h3>
+                    <img v-bind:src="apiUrl + '/' + lesson.image" alt="" width="48" height="48">
+                    <h3>{{ lesson.topic }}</h3>
                     <p>Location: {{ lesson.location }}</p>
                     <p>Price: &pound;{{ lesson.price }}</p>
-                    <strong>{{ lesson.spaces }} {{ lesson.spaces === 1 ? 'space' : 'spaces' }} left</strong>
-                    <button type="button" v-on:click="addToCart(lesson)" v-bind:disabled="lesson.spaces <= 0">
+                    <strong>{{ lesson.space }} {{ lesson.space === 1 ? 'space' : 'spaces' }} left</strong>
+                    <button type="button" v-on:click="addToCart(lesson)" v-bind:disabled="lesson.space <= 0">
                         Add to Cart
                     </button>
                 </article>
